@@ -1,0 +1,13 @@
+class Solution:
+    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
+        if k == 0:
+            return False
+        
+        num_to_idx = {}
+
+        # Brute Force
+        for i in range(len(nums)):
+            for j in range(i + 1, min(i + k + 1, len(nums))):
+                if nums[i] == nums[j]:
+                    return True
+        return False
